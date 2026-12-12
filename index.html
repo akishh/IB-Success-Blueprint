@@ -199,6 +199,10 @@
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4.5h6.5A3.5 3.5 0 0 1 15 8v11.5H8.5A3.5 3.5 0 0 0 5 16V4.5Z"/><path d="M15 8h4v11.5h-7"/></svg>
             Command Terms
           </a>
+          <a class="sidebar__link" href="#/compare">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>
+            Compare Terms
+          </a>
           <a class="sidebar__link" href="#/quiz">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M9.5 9.6c.4-1.2 2.7-1.6 3.5-.2.7 1.2-.2 2  -1 2.4-.4.2-.7.6-.7 1.1"/><circle cx="12" cy="16.4" r=".7" fill="currentColor" stroke="none"/></svg>
             Practice Quiz
@@ -252,7 +256,7 @@
                 <span class="badge badge--onDark" id="continue-level">Intermediate</span>
                 <h2 class="continue-card__term" id="continue-term">Analyse</h2>
                 <p class="continue-card__def" id="continue-def"></p>
-                <a class="continue-card__link" href="#/terms">Learn more →</a>
+                <button type="button" class="continue-card__link" id="continue-more" aria-haspopup="dialog">How to answer →</button>
               </article>
               <article class="panel">
                 <p class="kicker">Account status</p>
@@ -271,12 +275,13 @@
             <div class="page-head">
               <p class="kicker">Command terms</p>
               <h1 class="page-title">Find the right verb.</h1>
-              <p class="page-sub">Explore all 61 MYP command terms and learn exactly what each one asks you to do.</p>
+              <p class="page-sub">Explore all 61 command terms and learn exactly what each one asks you to do.</p>
             </div>
             <div class="panel">
               <label class="sr-only" for="term-search">Search command terms</label>
               <input id="term-search" class="field__input search-input" type="search" placeholder="Search a term or keyword…" />
               <div class="chips" id="term-filters" role="group" aria-label="Filter by family"></div>
+              <div class="chips" id="subject-filters" role="group" aria-label="Filter by subject"></div>
             </div>
             <p class="found-count" id="term-count"></p>
             <div class="term-grid" id="term-grid"></div>
@@ -286,6 +291,20 @@
               <p>Try a shorter word or a different family.</p>
               <button type="button" class="btn btn--outline btn--md" id="term-reset">Clear search</button>
             </div>
+          </section>
+
+          <section class="page" data-panel="compare" hidden>
+            <div class="page-head">
+              <p class="kicker">Side-by-side comparison</p>
+              <h1 class="page-title">Don’t mix them up.</h1>
+              <p class="page-sub">Pick a pair that students often confuse and see the difference on one task.</p>
+            </div>
+            <div class="chips" id="pair-chips" role="group" aria-label="Choose a pair"></div>
+            <div class="panel">
+              <p class="compare-difference" id="pair-difference"></p>
+              <p class="page-sub" id="pair-task"></p>
+            </div>
+            <div class="compare-grid" id="pair-columns"></div>
           </section>
 
           <section class="page" data-panel="quiz" hidden>
@@ -390,6 +409,16 @@
     </form>
   </dialog>
 
+  <dialog id="term-dialog" class="modal modal--wide" aria-labelledby="term-title">
+    <div class="modal__body">
+      <div class="modal__head-row">
+        <h2 id="term-title" class="modal__title"></h2>
+        <button type="button" class="modal__close" data-close-dialog aria-label="Close term">×</button>
+      </div>
+      <div class="term-detail" id="term-detail"></div>
+    </div>
+  </dialog>
+
   <dialog id="privacy-dialog" class="modal" aria-labelledby="privacy-title">
     <div class="modal__body legal">
       <div class="modal__head-row">
@@ -426,6 +455,8 @@
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/pages.js"></script>
+  <script src="js/terms.js"></script>
+  <script src="js/compare.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/router.js"></script>

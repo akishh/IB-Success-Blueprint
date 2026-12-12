@@ -1,7 +1,7 @@
 "use strict";
 
 const PUBLIC_ROUTES = ["welcome", "login", "register"];
-const APP_ROUTES = ["dashboard", "terms", "quiz", "progress"];
+const APP_ROUTES = ["dashboard", "terms", "compare", "quiz", "progress"];
 
 const PAGE_TITLES = {
   welcome: "Welcome",
@@ -9,6 +9,7 @@ const PAGE_TITLES = {
   register: "Create an account",
   dashboard: "Dashboard",
   terms: "Command Terms",
+  compare: "Compare Terms",
   quiz: "Practice Quiz",
   progress: "My Progress",
   notfound: "Page not found",
@@ -43,6 +44,7 @@ function showPanel(panel) {
   refreshAppChrome();
   if (panel === "dashboard") renderDashboard();
   if (panel === "terms") renderTerms();
+  if (panel === "compare") renderCompare();
   if (panel === "quiz") startQuiz();
   if (panel === "progress") renderProgress();
 }

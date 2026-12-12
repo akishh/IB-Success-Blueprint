@@ -1060,6 +1060,51 @@ dialog.modal::backdrop { background: rgba(8, 10, 24, 0.55); backdrop-filter: blu
 
 #photo-error { margin-bottom: 14px; }
 
+.badge--hard { align-self: flex-start; background: var(--peach); color: var(--peach-ink); }
+
+.term-card__more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.term-card__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+dialog.modal--wide { width: min(620px, calc(100% - 32px)); }
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.term-detail h3,
+.compare-card h3 { margin: 18px 0 6px; font-size: 14px; }
+
+.term-detail p,
+.term-detail li,
+.compare-card li,
+.answer p { font-size: 14px; color: var(--ink-2); }
+
+.term-detail ol,
+.term-detail ul,
+.compare-card ol { margin: 0; padding-left: 20px; }
+
+.answer { margin-top: 10px; padding: 12px 14px; border-left: 4px solid var(--line-strong); border-radius: 10px; }
+
+.answer--weak { background: var(--red-bg); border-color: var(--red); }
+
+.answer--strong { background: var(--green-bg); border-color: var(--green); }
+
+.term-detail .answer__label { font-weight: 800; color: var(--ink); }
+
+.term-detail .answer__why { margin-top: 10px; }
+
+.compare-difference { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+.compare-card__name { font-family: var(--font-display); font-size: 26px; margin-bottom: 8px; }
+
 @media (max-width: 1180px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .term-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1103,6 +1148,7 @@ dialog.modal::backdrop { background: rgba(8, 10, 24, 0.55); backdrop-filter: blu
 }
 
 @media (max-width: 640px) {
+  .compare-grid { grid-template-columns: minmax(0, 1fr); }
   .stat-grid, .term-grid, .quiz-options { grid-template-columns: 1fr; }
   .auth-page { padding-top: 66px; }
   .auth-card { padding: 30px 22px 24px; }

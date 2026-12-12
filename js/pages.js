@@ -1,10 +1,5 @@
 "use strict";
 
-const termsView = {
-  filter: "All terms",
-  query: "",
-};
-
 function refreshAppChrome() {
   const name = getName();
   const year = getYear();
@@ -48,41 +43,14 @@ function renderDashboard() {
   document.querySelectorAll("#stat-grid .progress__fill").forEach((bar) => {
     bar.style.width = bar.dataset.width;
   });
-  const next = COMMAND_TERMS.find((term) => !progress.mastered.includes(term.term)) || COMMAND_TERMS[20];
-  document.getElementById("continue-level").textContent = next.difficulty;
+  // Suggest the terms students found hardest first.
+  const next = COMMAND_TERMS.find((term) => term.hard && !progress.mastered.includes(term.term))
+    || COMMAND_TERMS.find((term) => !progress.mastered.includes(term.term))
+    || COMMAND_TERMS[0];
+  document.getElementById("continue-level").textContent = next.family;
+  document.getElementById("continue-more").dataset.term = next.term;
   document.getElementById("continue-term").textContent = next.term;
   document.getElementById("continue-def").textContent = next.definition;
-}
-
-function renderTerms() {
-  const query = termsView.query.trim().toLowerCase();
-  const terms = COMMAND_TERMS.filter((term) => {
-    const matchesFilter = termsView.filter === "All terms" || term.family === termsView.filter;
-    const matchesQuery = `${term.term} ${term.definition} ${term.action} ${term.family}`.toLowerCase().includes(query);
-    return matchesFilter && matchesQuery;
-  });
-  document.getElementById("term-filters").innerHTML = FAMILIES.map((item) => {
-    const isActive = item === termsView.filter;
-    return `<button type="button" class="chip${isActive ? " is-active" : ""}" data-filter="${item}" aria-pressed="${isActive}">${item}</button>`;
-  }).join("");
-  document.getElementById("term-count").textContent = `${terms.length} ${terms.length === 1 ? "term" : "terms"} found`;
-  document.getElementById("term-empty").hidden = terms.length > 0;
-  document.getElementById("term-grid").innerHTML = terms.map((term) => `
-    <article class="term-card">
-      <div class="term-card__head">
-        <h2 class="term-card__name">${escapeHtml(term.term)}</h2>
-        <span class="badge">${escapeHtml(term.family)}</span>
-      </div>
-      <p class="term-card__def">${escapeHtml(term.definition)}</p>
-    </article>
-  `).join("");
-}
-
-function resetTermSearch() {
-  termsView.filter = "All terms";
-  termsView.query = "";
-  document.getElementById("term-search").value = "";
-  renderTerms();
 }
 
 function renderProgress() {

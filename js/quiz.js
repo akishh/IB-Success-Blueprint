@@ -13,6 +13,13 @@ function shuffled(list) {
   return copy;
 }
 
+// Cross-references and the term's own name would give the answer away.
+function quizDefinition(term) {
+  return term.definition
+    .replace(/\s*\(See also[^)]*\)\.?/, "")
+    .replace("“Show that” questions", "These questions");
+}
+
 function startQuiz() {
   const items = shuffled(COMMAND_TERMS).slice(0, QUIZ_LENGTH).map((term) => {
     const distractors = shuffled(COMMAND_TERMS.filter((other) => other.id !== term.id)).slice(0, 3);
@@ -41,7 +48,7 @@ function renderQuiz() {
   document.getElementById("quiz-chip").textContent = `Question ${quiz.index + 1} of ${total}`;
   document.getElementById("quiz-pct").textContent = `${Math.round((quiz.index / total) * 100)}%`;
   document.getElementById("quiz-bar").style.width = `${((quiz.index + 1) / total) * 100}%`;
-  document.getElementById("quiz-question").textContent = item.term.definition;
+  document.getElementById("quiz-question").textContent = quizDefinition(item.term);
   document.getElementById("quiz-options").innerHTML = item.options.map((option) => {
     const classes = ["btn", "btn--outline", "option-btn"];
     const isSelected = quiz.selected === option.term;
@@ -62,7 +69,7 @@ function renderQuiz() {
     feedback.className = `quiz-feedback quiz-reveal ${correct ? "is-right" : "is-wrong"}`;
     feedback.innerHTML = correct
       ? `<p class="feedback-title"><span class="check" aria-hidden="true">✓</span> Correct</p>`
-      : `<p class="feedback-title">Not quite — it was ${escapeHtml(item.term.term)}.</p><p class="feedback-body">${escapeHtml(item.term.action)}</p>`;
+      : `<p class="feedback-title">Not quite — it was ${escapeHtml(item.term.term)}.</p><p class="feedback-body">How to answer: ${escapeHtml(item.term.steps.join(" "))}</p>`;
     action.disabled = false;
     action.textContent = quiz.index === total - 1 ? "See results →" : "Next question →";
   }
@@ -76,10 +83,10 @@ function checkOrAdvanceQuiz() {
     const correct = quiz.selected === item.term.term;
     quiz.revealed = true;
     quiz.answers.push({
-      definition: item.term.definition,
+      definition: quizDefinition(item.term),
       selected: quiz.selected,
       answer: item.term.term,
-      action: item.term.action,
+      action: item.term.steps.join(" "),
       correct,
     });
     if (correct) {

@@ -20,15 +20,27 @@ function handlePageClick(event) {
   const passwordButton = event.target.closest("[data-toggle-password]");
   if (passwordButton) togglePassword(passwordButton);
 
-  const filter = event.target.closest("[data-filter]");
-  if (filter) {
-    termsView.filter = filter.dataset.filter;
-    renderTerms();
-    document.querySelector(".chip.is-active").focus();
-  }
+  const chip = event.target.closest(".chip");
+  if (chip) handleChip(chip);
+
+  const termButton = event.target.closest("[data-term]");
+  if (termButton) openTerm(termButton.dataset.term);
 
   const option = event.target.closest("[data-option]");
   if (option) selectOption(decodeURIComponent(option.dataset.option));
+}
+
+function handleChip(chip) {
+  const group = chip.parentElement.id;
+  const { family, subject, hard, pair } = chip.dataset;
+  if (family) termsView.family = family;
+  if (subject) termsView.subject = subject;
+  if (hard) termsView.hardOnly = !termsView.hardOnly;
+  if (pair) selectPair(Number(pair));
+  else renderTerms();
+  // The chips are redrawn, so put keyboard focus back on the one that was used.
+  const selector = Object.entries(chip.dataset).map(([key, value]) => `[data-${key}="${value}"]`).join("");
+  document.querySelector(`#${group} ${selector}`).focus();
 }
 
 function openProfile() {

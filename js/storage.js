@@ -46,6 +46,8 @@ function loadProgress() {
     const raw = localStorage.getItem(KEYS.progress);
     if (!raw) return emptyProgress();
     const data = { ...emptyProgress(), ...JSON.parse(raw) };
+    // Drop names saved before the term list was replaced.
+    data.mastered = data.mastered.filter((name) => COMMAND_TERMS.some((term) => term.term === name));
     if (data.weekStart !== weekStartKey(new Date())) {
       data.week = [0, 0, 0, 0, 0, 0, 0];
       data.weekStart = weekStartKey(new Date());
