@@ -10,7 +10,6 @@ const cloud = {
   waitTimer: 0,
   ready: false,
   revision: 0,
-  // Set while a new account is being registered.
   newName: "",
 };
 
@@ -46,7 +45,6 @@ function startSync(user) {
   if (localStorage.getItem(KEYS.uid) !== user.uid) {
     clearData("account");
   } else if (getSession() === "account") {
-    // This device already has a copy, so it can be used before the server answers.
     cloud.ready = true;
     if (localStorage.getItem(KEYS.unsynced)) pushAccount();
   }
@@ -82,7 +80,6 @@ function syncFailed(message) {
 
 function handleSnapshot(snapshot, user) {
   if (snapshot.metadata.hasPendingWrites) return;
-  // An empty answer from the cache does not prove the account is new.
   if (snapshot.metadata.fromCache && (!snapshot.exists || !cloud.ready)) return;
 
   if (!snapshot.exists) {
@@ -102,7 +99,6 @@ function cacheAccount(uid, data) {
   writeValue("progress", JSON.stringify(data.progress || emptyProgress()), "account");
 }
 
-// First sign-in of a new account: guest progress moves into it when it was just registered.
 function createAccountData(user) {
   const isNew = Boolean(cloud.newName);
   cacheAccount(user.uid, {
@@ -151,7 +147,6 @@ function pushAccount() {
       updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
     })
     .then(() => {
-      // A newer change may still be on its way.
       if (revision === cloud.revision) localStorage.removeItem(KEYS.unsynced);
       renderSyncStatus();
     })
@@ -176,7 +171,6 @@ async function deleteAccount() {
     toast("Connect to the internet to delete your account.");
     return;
   }
-  // Firebase only deletes accounts that signed in recently.
   if (Date.now() - Date.parse(user.metadata.lastSignInTime) > 5 * 60000) {
     toast("For safety, log out, log in again and then delete.");
     return;

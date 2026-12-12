@@ -13,7 +13,6 @@ function handlePageClick(event) {
   const closeButton = event.target.closest("[data-close-dialog]");
   if (closeButton) closeButton.closest("dialog").close();
 
-  // A click on the dialog element itself means the backdrop was clicked.
   if (event.target.matches("dialog")) event.target.close();
 
   if (event.target.closest("[data-feedback]")) openFeedback();
@@ -40,7 +39,6 @@ function handleChip(chip) {
   if (hard) termsView.hardOnly = !termsView.hardOnly;
   if (pair) selectPair(Number(pair));
   else renderTerms();
-  // The chips are redrawn, so put keyboard focus back on the one that was used.
   const selector = Object.entries(chip.dataset).map(([key, value]) => `[data-${key}="${value}"]`).join("");
   document.querySelector(`#${group} ${selector}`).focus();
 }
@@ -58,12 +56,10 @@ function saveProfile(event) {
   writeValue("year", document.getElementById("myp-year").value);
   cloudChanged();
   closeDialogs();
-  // Re-render so the greeting and header pick up the new name.
   refreshAppChrome();
   toast("Profile saved.");
 }
 
-// The photo is cropped to a small square so it fits inside the database record.
 function handlePhoto(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -100,7 +96,6 @@ function bindEvents() {
     focusMain();
   });
 
-  // Handled in JS so the skip link does not change the hash used for routing.
   document.querySelector(".skip-link").addEventListener("click", (event) => {
     event.preventDefault();
     focusMain();

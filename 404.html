@@ -26,7 +26,6 @@
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
 
-    // GitHub Pages serves this file for any missing path, so a relative link could point to the wrong folder.
     if (location.hostname.endsWith("github.io")) {
       const repo = location.pathname.split("/")[1];
       document.getElementById("home-link").href = `/${repo}/`;

@@ -2,7 +2,6 @@
 
 const PRACTICE_MODES = ["quiz", "flashcards", "match"];
 
-// Definitions so close that both would look correct in the same question or round.
 const TOO_SIMILAR = [
   ["Apply", "Use"],
   ["Find", "Calculate"],
@@ -45,7 +44,6 @@ function practiceTerms() {
   return COMMAND_TERMS;
 }
 
-// Hides cross-references and the term's own name, which would give the answer away.
 function hiddenNameDefinition(term) {
   return term.definition
     .replace(/\s*\(See also[^)]*\)\.?/, "")

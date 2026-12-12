@@ -29,7 +29,6 @@ function showScreen(screen) {
   document.querySelectorAll("[data-view]").forEach((view) => {
     view.hidden = view.dataset.view !== screen;
   });
-  // The app has its own theme button in the top bar.
   document.getElementById("floating-theme").hidden = screen === "app";
 }
 
@@ -72,7 +71,6 @@ function renderRoute() {
     location.replace("#/welcome");
     return;
   }
-  // Guests may still open the log in and register pages.
   if (PUBLIC_ROUTES.includes(route) && session === "account") {
     location.replace("#/dashboard");
     return;

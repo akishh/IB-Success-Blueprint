@@ -41,7 +41,6 @@ function renderCard() {
 function setFlipped(flipped) {
   deck.flipped = flipped;
   document.getElementById("flashcard").classList.toggle("is-flipped", flipped);
-  // The hidden face must not be read by screen readers.
   document.getElementById("card-front").setAttribute("aria-hidden", String(flipped));
   document.getElementById("card-back").setAttribute("aria-hidden", String(!flipped));
 }
@@ -53,7 +52,6 @@ function flipCard() {
 function moveCard(step) {
   const total = deck.cards.length;
   deck.index = (deck.index + step + total) % total;
-  // Turn back without the animation, so the next answer is never visible mid-flip.
   const card = document.getElementById("flashcard");
   card.classList.add("no-motion");
   deck.flipped = false;

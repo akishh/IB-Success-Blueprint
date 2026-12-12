@@ -65,7 +65,6 @@ function renderSyncStatus() {
   document.getElementById("status-register").hidden = !isGuest;
 }
 
-// The parts that only apply to guests or only to accounts.
 function renderSessionControls() {
   const isGuest = getSession() === "guest";
   document.getElementById("logout-label").textContent = isGuest ? "Exit guest mode" : "Log out";
@@ -75,7 +74,6 @@ function renderSessionControls() {
     : "Profile details are saved to your account.";
 }
 
-// Called when newer data arrives from another device. Practice is left alone mid-question.
 function refreshAccountViews() {
   const route = location.hash.replace("#/", "");
   if (!document.getElementById("profile-dialog").open) refreshAppChrome();
@@ -87,7 +85,6 @@ function renderDashboard() {
   renderSyncStatus();
   renderStats("stat-grid");
   const progress = loadProgress();
-  // Suggest the terms students found hardest first.
   const next = COMMAND_TERMS.find((term) => term.hard && !progress.mastered.includes(term.term))
     || COMMAND_TERMS.find((term) => !progress.mastered.includes(term.term))
     || COMMAND_TERMS[0];

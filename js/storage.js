@@ -1,6 +1,5 @@
 "use strict";
 
-// Guest data and the signed-in account's local copy use separate keys, so they never mix.
 const KEYS = {
   session: "ib-blueprint-session",
   uid: "ib-blueprint-account-uid",
@@ -14,7 +13,6 @@ const DATA_FIELDS = {
   progress: "progress",
 };
 
-// "account", "guest" or "" when nobody has started yet.
 function getSession() {
   return localStorage.getItem(KEYS.session) || "";
 }
@@ -45,12 +43,10 @@ function clearData(owner) {
   }
 }
 
-// Removes the simulated accounts (with readable passwords) left by the first prototype.
 function removeOldPrototypeData() {
   ["ib-blueprint-users", "ib-blueprint-email", "ib-blueprint-signed-in"].forEach((key) => localStorage.removeItem(key));
 }
 
-// Local calendar date. toISOString() would give the UTC day, which is wrong before 5 a.m. in Kazakhstan.
 function dateKey(date) {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
@@ -86,13 +82,11 @@ function loadProgress(owner = getSession()) {
     const raw = readValue("progress", owner);
     if (!raw) return emptyProgress();
     const data = { ...emptyProgress(), ...JSON.parse(raw) };
-    // Drop names saved before the term list was replaced.
     data.mastered = data.mastered.filter((name) => COMMAND_TERMS.some((term) => term.term === name));
     if (data.weekStart !== weekStartKey(new Date())) {
       data.week = [0, 0, 0, 0, 0, 0, 0];
       data.weekStart = weekStartKey(new Date());
     }
-    // A streak is over once a whole day has been missed.
     const yesterday = new Date();
     yesterday.setDate(yesterday.getDate() - 1);
     if (data.lastActive !== dateKey(new Date()) && data.lastActive !== dateKey(yesterday)) {
@@ -125,7 +119,6 @@ function unmarkMastered(termName) {
 
 function minutesSince(startedAt) {
   const minutes = Math.round((Date.now() - startedAt) / 60000);
-  // Capped so a tab left open overnight does not count as study time.
   return Math.min(30, Math.max(1, minutes));
 }
 

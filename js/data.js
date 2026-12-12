@@ -10,7 +10,6 @@ const SUBJECTS = {
   design: "Design",
 };
 
-// Definitions are copied word for word from the official command terms list used in this project.
 const COMMAND_TERMS = [
   {
     term: "Analyse",

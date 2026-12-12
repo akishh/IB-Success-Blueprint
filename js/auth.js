@@ -120,7 +120,6 @@ function resetPassword() {
   cloud.auth.sendPasswordResetEmail(email)
     .then(() => toast(sent))
     .catch((error) => {
-      // Saying "no such account" would tell anyone who is registered.
       if (error.code === "auth/user-not-found") toast(sent);
       else setFormError("login-form-error", authMessage(error));
     });
@@ -134,7 +133,6 @@ function continueAsGuest() {
 
 function logout() {
   if (getSession() === "guest") {
-    // Guest progress stays on the device for next time.
     setSession("");
     resetPractice();
     navigate("welcome");

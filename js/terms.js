@@ -19,7 +19,6 @@ function matchesTerm(term) {
   return text.includes(termsView.query.trim().toLowerCase());
 }
 
-// Terms whose name starts with the search go first, so "use" shows Use before definitions that contain it.
 function searchRank(term) {
   const query = termsView.query.trim().toLowerCase();
   const names = [term.term, ...(term.aliases || [])];

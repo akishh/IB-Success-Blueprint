@@ -6,7 +6,6 @@ let round = null;
 
 function startRound() {
   const pool = practiceTerms();
-  // A small set is topped up so there is always something to tell apart.
   const size = Math.min(ROUND_SIZE, pool.length);
   let terms = pickDistinct(pool, size);
   if (terms.length && terms.length < 3) terms = pickDistinct(COMMAND_TERMS, 3, terms);

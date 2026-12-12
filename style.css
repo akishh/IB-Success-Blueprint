@@ -1154,7 +1154,6 @@ dialog.modal--wide { width: min(620px, calc(100% - 32px)); }
 
 .switch-line { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
 
-/* Both faces share one grid cell, so the card is as tall as the longer side. */
 .flashcard { display: grid; min-height: 300px; cursor: pointer; perspective: 1200px; }
 
 .flashcard__face {

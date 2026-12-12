@@ -23,5 +23,4 @@ function toggleTheme() {
   applyTheme(next);
 }
 
-// Runs from <head> so a saved dark theme does not flash white first.
 applyTheme(getPreferredTheme());
