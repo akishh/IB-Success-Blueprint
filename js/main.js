@@ -1,6 +1,7 @@
 "use strict";
 
-const PHOTO_LIMIT = 300000;
+const PHOTO_LIMIT = 8000000;
+const PHOTO_SIZE = 160;
 
 function handlePageClick(event) {
   const themeButton = event.target.closest("[data-theme-toggle]");
@@ -16,6 +17,7 @@ function handlePageClick(event) {
   if (event.target.matches("dialog")) event.target.close();
 
   if (event.target.closest("[data-feedback]")) openFeedback();
+  if (event.target.closest("[data-guest]")) continueAsGuest();
 
   const passwordButton = event.target.closest("[data-toggle-password]");
   if (passwordButton) togglePassword(passwordButton);
@@ -52,26 +54,43 @@ function openProfile() {
 function saveProfile(event) {
   event.preventDefault();
   const name = document.getElementById("profile-name").value.trim();
-  if (name) localStorage.setItem(KEYS.name, name);
-  localStorage.setItem(KEYS.year, document.getElementById("myp-year").value);
+  if (name) writeValue("name", name);
+  writeValue("year", document.getElementById("myp-year").value);
+  cloudChanged();
   closeDialogs();
   // Re-render so the greeting and header pick up the new name.
   refreshAppChrome();
   toast("Profile saved.");
 }
 
+// The photo is cropped to a small square so it fits inside the database record.
 function handlePhoto(event) {
   const file = event.target.files[0];
   if (!file) return;
-  const tooLarge = file.size > PHOTO_LIMIT;
-  document.getElementById("photo-error").classList.toggle("is-visible", tooLarge);
-  if (tooLarge) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    localStorage.setItem(KEYS.photo, String(reader.result));
+  const error = document.getElementById("photo-error");
+  error.classList.remove("is-visible");
+  if (file.size > PHOTO_LIMIT) {
+    error.classList.add("is-visible");
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    const side = Math.min(image.width, image.height);
+    const canvas = document.createElement("canvas");
+    canvas.width = PHOTO_SIZE;
+    canvas.height = PHOTO_SIZE;
+    canvas.getContext("2d").drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, PHOTO_SIZE, PHOTO_SIZE);
+    URL.revokeObjectURL(url);
+    writeValue("photo", canvas.toDataURL("image/jpeg", 0.8));
+    cloudChanged();
     refreshAppChrome();
   };
-  reader.readAsDataURL(file);
+  image.onerror = () => {
+    URL.revokeObjectURL(url);
+    error.classList.add("is-visible");
+  };
+  image.src = url;
 }
 
 function bindEvents() {
@@ -90,6 +109,8 @@ function bindEvents() {
   document.getElementById("form-login").addEventListener("submit", handleLogin);
   document.getElementById("form-register").addEventListener("submit", handleRegister);
   document.getElementById("logout").addEventListener("click", logout);
+  document.getElementById("forgot-password").addEventListener("click", resetPassword);
+  document.getElementById("delete-account").addEventListener("click", deleteAccount);
 
   document.getElementById("open-profile").addEventListener("click", openProfile);
   document.getElementById("profile-form").addEventListener("submit", saveProfile);
@@ -122,6 +143,16 @@ function bindEvents() {
   bindMatchEvents();
 }
 
+function showContact() {
+  if (!CONTACT_EMAIL) return;
+  const line = document.getElementById("privacy-contact");
+  line.textContent = `Questions about your data: ${CONTACT_EMAIL}`;
+  line.hidden = false;
+}
+
+removeOldPrototypeData();
 applyTheme(getPreferredTheme());
+showContact();
 bindEvents();
+initCloud();
 renderRoute();

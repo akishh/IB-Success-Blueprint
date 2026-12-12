@@ -1233,6 +1233,29 @@ dialog.modal--wide { width: min(620px, calc(100% - 32px)); }
 
 .term-pill.is-done { background: var(--green-bg); border-color: var(--green); }
 
+.btn--ghost { margin-top: 8px; color: var(--accent-text); }
+
+.btn--ghost:hover { background: var(--primary-soft); }
+
+.hero-actions .btn--ghost { margin-top: 0; }
+
+.form-notice {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.forgot-link { display: block; margin: 0 0 14px auto; font-size: 13px; }
+
+#status-register { display: inline-block; margin-top: 10px; font-size: 13.5px; }
+
+.delete-link { display: block; margin: 14px auto 0; font-size: 13px; font-weight: 700; color: var(--red); }
+
+.delete-link:hover { text-decoration: underline; }
+
 @media (max-width: 1180px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .term-grid { grid-template-columns: repeat(2, 1fr); }

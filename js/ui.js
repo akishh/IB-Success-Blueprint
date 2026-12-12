@@ -1,5 +1,8 @@
 "use strict";
 
+// Shown in the Privacy window once filled in.
+const CONTACT_EMAIL = "";
+
 // Paste the Google Form link here.
 const FEEDBACK_URL = "";
 

@@ -10,7 +10,7 @@ function refreshAppChrome() {
     month: "long",
   }).format(new Date());
   document.getElementById("header-name").textContent = name;
-  document.getElementById("header-year").textContent = `${year} student`;
+  document.getElementById("header-year").textContent = getSession() === "guest" ? `Guest · ${year}` : `${year} student`;
   setAvatar(document.getElementById("header-avatar"), name, photo);
   document.getElementById("dash-title").textContent = `Welcome back, ${name.split(" ")[0]}.`;
   document.getElementById("myp-year").value = year;
@@ -30,7 +30,7 @@ function renderStats(containerId) {
     [String(mastered), "Command terms mastered", `of ${COMMAND_TERMS.length} total`, `${masteryPct}%`],
     [`${accuracy}%`, "Quiz accuracy", progress.quizTotal ? `${progress.quizCorrect} of ${progress.quizTotal} correct` : "No quizzes yet", `${accuracy}%`],
     [String(progress.streak), "Current streak", progress.streak === 1 ? "day in a row" : "days in a row", `${Math.min(100, progress.streak * 12)}%`],
-    [timeLabel, "Practice time", "saved in this browser", `${Math.min(100, progress.practiceMinutes)}%`],
+    [timeLabel, "Practice time", "spent on practice", `${Math.min(100, progress.practiceMinutes)}%`],
   ];
   document.getElementById(containerId).innerHTML = stats.map(([number, label, detail, width]) => `
     <article class="stat-card">
@@ -45,7 +45,46 @@ function renderStats(containerId) {
   });
 }
 
+function renderSyncStatus() {
+  const isGuest = getSession() === "guest";
+  let title = "Everything is saved.";
+  let body = "Your mastered terms, quiz results and study time are stored in your account.";
+  let status = "Synced with your account";
+  if (isGuest) {
+    title = "Guest mode";
+    body = "Your progress is saved on this device only. Create an account to keep it on any device.";
+    status = "Not synced";
+  } else if (localStorage.getItem(KEYS.unsynced) || !isCloudReady()) {
+    title = "Saved on this device.";
+    body = "Your latest changes will reach your account when the connection is back.";
+    status = "Waiting to sync";
+  }
+  document.getElementById("status-title").textContent = title;
+  document.getElementById("status-body").textContent = body;
+  document.getElementById("sync-text").textContent = status;
+  document.getElementById("status-register").hidden = !isGuest;
+}
+
+// The parts that only apply to guests or only to accounts.
+function renderSessionControls() {
+  const isGuest = getSession() === "guest";
+  document.getElementById("logout-label").textContent = isGuest ? "Exit guest mode" : "Log out";
+  document.getElementById("delete-account").hidden = isGuest;
+  document.getElementById("profile-hint").textContent = isGuest
+    ? "Guest profile details stay in this browser."
+    : "Profile details are saved to your account.";
+}
+
+// Called when newer data arrives from another device. Practice is left alone mid-question.
+function refreshAccountViews() {
+  const route = location.hash.replace("#/", "");
+  if (!document.getElementById("profile-dialog").open) refreshAppChrome();
+  if (route === "dashboard") renderDashboard();
+  if (route === "progress") renderProgress();
+}
+
 function renderDashboard() {
+  renderSyncStatus();
   renderStats("stat-grid");
   const progress = loadProgress();
   // Suggest the terms students found hardest first.

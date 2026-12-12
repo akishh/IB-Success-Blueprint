@@ -45,6 +45,7 @@ function showPanel(route) {
     else link.removeAttribute("aria-current");
   });
   refreshAppChrome();
+  renderSessionControls();
   if (panel === "dashboard") renderDashboard();
   if (panel === "terms") renderTerms();
   if (panel === "compare") renderCompare();
@@ -63,15 +64,16 @@ function focusMain() {
 }
 
 function renderRoute() {
-  const signedIn = isSignedIn();
+  const session = getSession();
   let route = location.hash.replace(/^#\/?/, "");
-  if (!route) route = signedIn ? "dashboard" : "welcome";
+  if (!route) route = session ? "dashboard" : "welcome";
 
-  if (APP_ROUTES.includes(route) && !signedIn) {
+  if (APP_ROUTES.includes(route) && !session) {
     location.replace("#/welcome");
     return;
   }
-  if (PUBLIC_ROUTES.includes(route) && signedIn) {
+  // Guests may still open the log in and register pages.
+  if (PUBLIC_ROUTES.includes(route) && session === "account") {
     location.replace("#/dashboard");
     return;
   }
@@ -84,6 +86,7 @@ function renderRoute() {
   } else {
     if (!PUBLIC_ROUTES.includes(route)) route = "notfound";
     showScreen(route);
+    resetAuthForms();
   }
   document.title = `${PAGE_TITLES[route]} · The IB Success Blueprint`;
   window.scrollTo(0, 0);

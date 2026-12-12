@@ -1,14 +1,54 @@
 "use strict";
 
+// Guest data and the signed-in account's local copy use separate keys, so they never mix.
 const KEYS = {
-  signedIn: "ib-blueprint-signed-in",
-  name: "ib-blueprint-name",
-  year: "ib-blueprint-myp-year",
-  photo: "ib-blueprint-photo",
-  progress: "ib-blueprint-progress",
-  users: "ib-blueprint-users",
-  email: "ib-blueprint-email",
+  session: "ib-blueprint-session",
+  uid: "ib-blueprint-account-uid",
+  unsynced: "ib-blueprint-account-unsynced",
 };
+
+const DATA_FIELDS = {
+  name: "name",
+  year: "myp-year",
+  photo: "photo",
+  progress: "progress",
+};
+
+// "account", "guest" or "" when nobody has started yet.
+function getSession() {
+  return localStorage.getItem(KEYS.session) || "";
+}
+
+function setSession(session) {
+  if (session) localStorage.setItem(KEYS.session, session);
+  else localStorage.removeItem(KEYS.session);
+}
+
+function dataKey(owner, field) {
+  const prefix = owner === "account" ? "ib-blueprint-account-" : "ib-blueprint-";
+  return prefix + DATA_FIELDS[field];
+}
+
+function readValue(field, owner = getSession()) {
+  return localStorage.getItem(dataKey(owner, field)) || "";
+}
+
+function writeValue(field, value, owner = getSession()) {
+  localStorage.setItem(dataKey(owner, field), value);
+}
+
+function clearData(owner) {
+  Object.keys(DATA_FIELDS).forEach((field) => localStorage.removeItem(dataKey(owner, field)));
+  if (owner === "account") {
+    localStorage.removeItem(KEYS.uid);
+    localStorage.removeItem(KEYS.unsynced);
+  }
+}
+
+// Removes the simulated accounts (with readable passwords) left by the first prototype.
+function removeOldPrototypeData() {
+  ["ib-blueprint-users", "ib-blueprint-email", "ib-blueprint-signed-in"].forEach((key) => localStorage.removeItem(key));
+}
 
 // Local calendar date. toISOString() would give the UTC day, which is wrong before 5 a.m. in Kazakhstan.
 function dateKey(date) {
@@ -41,9 +81,9 @@ function emptyProgress() {
   };
 }
 
-function loadProgress() {
+function loadProgress(owner = getSession()) {
   try {
-    const raw = localStorage.getItem(KEYS.progress);
+    const raw = readValue("progress", owner);
     if (!raw) return emptyProgress();
     const data = { ...emptyProgress(), ...JSON.parse(raw) };
     // Drop names saved before the term list was replaced.
@@ -65,7 +105,8 @@ function loadProgress() {
 }
 
 function saveProgress(progress) {
-  localStorage.setItem(KEYS.progress, JSON.stringify(progress));
+  writeValue("progress", JSON.stringify(progress));
+  cloudChanged();
 }
 
 function markMastered(termName) {
@@ -102,30 +143,15 @@ function recordActivity(extraMinutes) {
   saveProgress(progress);
 }
 
-function loadUsers() {
-  try {
-    return JSON.parse(localStorage.getItem(KEYS.users) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function saveUsers(users) {
-  localStorage.setItem(KEYS.users, JSON.stringify(users));
-}
-
-function isSignedIn() {
-  return localStorage.getItem(KEYS.signedIn) === "true";
-}
-
 function getName() {
-  return localStorage.getItem(KEYS.name) || "Student";
+  return readValue("name") || "Student";
 }
 
 function getYear() {
-  return localStorage.getItem(KEYS.year) || "MYP 3";
+  return readValue("year") || "MYP 3";
 }
 
 function getPhoto() {
-  return localStorage.getItem(KEYS.photo) || "";
+  const photo = readValue("photo");
+  return photo.startsWith("data:image/") ? photo : "";
 }
