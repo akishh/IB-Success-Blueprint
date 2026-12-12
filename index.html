@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The IB Success Blueprint</title>
+  <meta name="description" content="A calmer way to study MYP command terms. Simulated authentication — nothing is sent to a server." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%232438e8'/%3E%3Cpath d='M12 5.5c.9 2.8 1.7 3.6 4.5 4.5-2.8.9-3.6 1.7-4.5 4.5-.9-2.8-1.7-3.6-4.5-4.5 2.8-.9 3.6-1.7 4.5-4.5z' fill='white'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="toast-host" role="status" aria-live="polite"></div>
+
+  <main id="view-welcome" class="landing" hidden>
+    <section class="hero-left" aria-hidden="true">
+      <div class="hero-ring"></div>
+      <div class="hero-left__inner">
+        <div class="brand-lockup">
+          <span class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3c.7 2.2 1.4 2.9 3.6 3.6C13.4 7.3 12.7 8 12 10.2 11.3 8 10.6 7.3 8.4 6.6 10.6 5.9 11.3 5.2 12 3zm-5.5 8.5c.45 1.4.9 1.85 2.3 2.3-1.4.45-1.85.9-2.3 2.3-.45-1.4-.9-1.85-2.3-2.3 1.4-.45 1.85-.9 2.3-2.3zm10 1.8c.55 1.7 1.1 2.25 2.8 2.8-1.7.55-2.25 1.1-2.8 2.8-.55-1.7-1.1-2.25-2.8-2.8 1.7-.55 2.25-1.1 2.8-2.8z"/></svg>
+          </span>
+          <p class="brand-name">IB Success<br />Blueprint</p>
+        </div>
+        <div class="hero-left__content">
+          <p class="pill-tag"><span class="dot"></span>YOUR LEARNING, IN SYNC</p>
+          <h1 class="hero-title">A clearer way to study with purpose.</h1>
+          <p class="hero-sub">Build confidence with every command term—and pick up exactly where you left off, on any device.</p>
+        </div>
+      </div>
+    </section>
+    <section class="hero-right">
+      <div class="hero-right__inner">
+        <div class="brand-lockup brand-mobile">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3c.7 2.2 1.4 2.9 3.6 3.6C13.4 7.3 12.7 8 12 10.2 11.3 8 10.6 7.3 8.4 6.6 10.6 5.9 11.3 5.2 12 3z"/></svg>
+          </span>
+          <p class="brand-name">IB Success<br />Blueprint</p>
+        </div>
+        <p class="kicker">The IB Success Blueprint</p>
+        <h2 class="hero-title-sm">Study smarter.<br />Feel ready.</h2>
+        <p class="hero-copy">Your personal home for mastering MYP Command Terms.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn--primary btn--lg btn--full" data-go="login">Log in <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn--outline btn--lg btn--full" data-go="register">Create an account</button>
+        </div>
+        <p class="hero-note">Your notes, assignments, and progress stay connected to your account.</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-login" class="auth-page" hidden>
+    <section class="auth-card">
+      <form id="form-login" class="auth-form" novalidate>
+        <button type="button" class="auth-back" data-go="welcome">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg>
+          Back
+        </button>
+        <p class="kicker">Welcome back</p>
+        <h1 class="auth-title">Log in to continue</h1>
+        <p class="auth-sub">Your saved progress is ready when you are.</p>
+        <label class="field">
+          <span class="field__label">Email address</span>
+          <input id="login-email" class="field__input" name="email" type="email" autocomplete="username" placeholder="you@school.edu" />
+          <small class="field-error" data-error-for="login-email"></small>
+        </label>
+        <label class="field field--password">
+          <span class="field__label">Password</span>
+          <span class="field__box">
+            <input id="login-password" class="field__input" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+            <button type="button" class="field__toggle" data-toggle-password="login-password">Show</button>
+          </span>
+          <small class="field-error" data-error-for="login-password"></small>
+        </label>
+        <p id="login-form-error" class="form-error" hidden role="alert"></p>
+        <button type="submit" class="btn btn--primary btn--lg btn--full" id="login-submit">Log in <span aria-hidden="true">→</span></button>
+        <p class="auth-switch">New to the Blueprint? <button type="button" class="text-link" data-go="register">Create an account</button></p>
+        <p class="sim-note">Simulated sign-in only. Credentials stay in this browser and are not sent to a server.</p>
+      </form>
+    </section>
+  </main>
+
+  <main id="view-register" class="auth-page" hidden>
+    <section class="auth-card">
+      <form id="form-register" class="auth-form" novalidate>
+        <button type="button" class="auth-back" data-go="welcome">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg>
+          Back
+        </button>
+        <p class="kicker">Start your study space</p>
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-sub">Your progress will be safely saved as you learn.</p>
+        <label class="field">
+          <span class="field__label">Your name</span>
+          <input id="register-name" class="field__input" name="name" type="text" autocomplete="name" placeholder="What should we call you?" />
+          <small class="field-error" data-error-for="register-name"></small>
+        </label>
+        <label class="field">
+          <span class="field__label">Email address</span>
+          <input id="register-email" class="field__input" name="email" type="email" autocomplete="username" placeholder="you@school.edu" />
+          <small class="field-error" data-error-for="register-email"></small>
+        </label>
+        <label class="field field--password">
+          <span class="field__label">Password</span>
+          <span class="field__box">
+            <input id="register-password" class="field__input" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+            <button type="button" class="field__toggle" data-toggle-password="register-password,register-confirm">Show</button>
+          </span>
+          <small class="field-error" data-error-for="register-password"></small>
+        </label>
+        <label class="field field--password">
+          <span class="field__label">Confirm password</span>
+          <span class="field__box">
+            <input id="register-confirm" class="field__input" name="confirm" type="password" autocomplete="new-password" placeholder="••••••••" />
+          </span>
+          <small class="field-error" data-error-for="register-confirm"></small>
+        </label>
+        <button type="submit" class="btn btn--primary btn--lg btn--full" id="register-submit">Create account <span aria-hidden="true">→</span></button>
+        <p class="auth-switch">Already have an account? <button type="button" class="text-link" data-go="login">Log in</button></p>
+        <p class="sim-note">Simulated registration. Accounts stay in this browser only.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="view-app" class="app-root" hidden>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="frame">
+      <aside class="sidebar" id="sidebar" aria-label="Study space">
+        <div class="sidebar__brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3c.7 2.2 1.4 2.9 3.6 3.6C13.4 7.3 12.7 8 12 10.2 11.3 8 10.6 7.3 8.4 6.6 10.6 5.9 11.3 5.2 12 3z"/></svg>
+          </span>
+          <p class="sidebar__brand-text">IB Success<br />Blueprint</p>
+        </div>
+        <nav class="sidebar__nav">
+          <p class="sidebar__heading">Study space</p>
+          <button type="button" class="sidebar__link is-active" data-panel="dashboard">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 3c.7 2.2 1.4 2.9 3.6 3.6C13.4 7.3 12.7 8 12 10.2 11.3 8 10.6 7.3 8.4 6.6 10.6 5.9 11.3 5.2 12 3z"/></svg>
+            Dashboard
+          </button>
+          <button type="button" class="sidebar__link" data-panel="terms">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4.5h6.5A3.5 3.5 0 0 1 15 8v11.5H8.5A3.5 3.5 0 0 0 5 16V4.5Z"/><path d="M15 8h4v11.5h-7"/></svg>
+            Command Terms
+          </button>
+          <button type="button" class="sidebar__link" data-panel="quiz">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M9.5 9.6c.4-1.2 2.7-1.6 3.5-.2.7 1.2-.2 2  -1 2.4-.4.2-.7.6-.7 1.1"/><circle cx="12" cy="16.4" r=".7" fill="currentColor" stroke="none"/></svg>
+            Practice Quiz
+          </button>
+          <button type="button" class="sidebar__link" data-panel="progress">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19V9.5M12 19V5M19 19v-6.5"/></svg>
+            My Progress
+          </button>
+        </nav>
+        <button type="button" class="sidebar__logout" id="logout">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17"/><path d="M4 12h10M11 9l3 3-3 3"/></svg>
+          Log out
+        </button>
+      </aside>
+
+      <div class="frame__main">
+        <header class="topbar">
+          <button type="button" class="topbar__menu" id="open-nav" aria-label="Open menu" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <p class="topbar__date" id="header-date"></p>
+          <button type="button" class="topbar__user" id="open-profile" aria-haspopup="dialog">
+            <span class="topbar__user-meta">
+              <strong id="header-name">Student</strong>
+              <span id="header-year">MYP 3 student</span>
+            </span>
+            <span class="avatar" id="header-avatar">S</span>
+          </button>
+        </header>
+
+        <div id="main" class="content" tabindex="-1">
+          <section id="panel-dashboard" class="page">
+            <div class="page-head-row">
+              <div class="page-head">
+                <p class="kicker">Dashboard</p>
+                <h1 class="page-title" id="dash-title">Welcome back.</h1>
+                <p class="page-sub">Ready to master your Command Terms?</p>
+              </div>
+              <button type="button" class="btn btn--primary btn--md" data-panel="quiz">Start practicing →</button>
+            </div>
+            <div class="stat-grid" id="stat-grid"></div>
+            <div class="mid-grid">
+              <article class="continue-card">
+                <p class="kicker kicker--ondark">Continue learning</p>
+                <span class="badge badge--onDark" id="continue-level">Intermediate</span>
+                <h2 class="continue-card__term" id="continue-term">Analyse</h2>
+                <p class="continue-card__def" id="continue-def"></p>
+                <button type="button" class="continue-card__link" data-panel="terms">Learn more →</button>
+              </article>
+              <article class="panel">
+                <p class="kicker">Account status</p>
+                <h3 class="panel__title">Everything is saved.</h3>
+                <p class="panel__body">Your completed terms, notes, assignments, and study time are safely stored in this browser.</p>
+                <div class="divider"></div>
+                <p class="sync-line">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 12.7-5.4L19 9"/><path d="M19.5 6v3h-3"/><path d="M19.5 12a7.5 7.5 0 0 1-12.7 5.4L5 15"/><path d="M4.5 18v-3h3"/></svg>
+                  Synced across this device
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section id="panel-terms" class="page" hidden>
+            <div class="page-head">
+              <p class="kicker">Command terms</p>
+              <h1 class="page-title">Find the right verb.</h1>
+              <p class="page-sub">Explore all 61 MYP command terms and learn exactly what each one asks you to do.</p>
+            </div>
+            <div class="panel">
+              <label class="sr-only" for="term-search">Search command terms</label>
+              <input id="term-search" class="field__input search-input" type="search" placeholder="Search a term or keyword…" />
+              <div class="chips" id="term-filters" role="group" aria-label="Filter by family"></div>
+            </div>
+            <p class="found-count" id="term-count"></p>
+            <div class="term-grid" id="term-grid"></div>
+          </section>
+
+          <section id="panel-quiz" class="page" hidden>
+            <div id="quiz-play">
+              <p class="kicker" id="quiz-step">Practice quiz</p>
+              <h1 class="page-title">Check your understanding.</h1>
+              <p class="page-sub">Choose the command term that best matches the definition.</p>
+              <article class="panel quiz-card">
+                <div class="quiz-meta">
+                  <span class="badge" id="quiz-chip">Question 1 of 16</span>
+                  <span class="quiz-pct" id="quiz-pct">0%</span>
+                </div>
+                <div class="progress__bar" aria-hidden="true"><div class="progress__fill" id="quiz-bar"></div></div>
+                <h2 class="quiz-question" id="quiz-question"></h2>
+                <div class="quiz-options" id="quiz-options"></div>
+                <div id="quiz-feedback" class="quiz-feedback" hidden role="status" aria-live="polite"></div>
+                <button type="button" class="btn btn--primary btn--lg btn--full quiz-next" id="quiz-action">Check answer →</button>
+              </article>
+            </div>
+            <div id="quiz-complete" hidden>
+              <p class="kicker">Quiz complete</p>
+              <h1 class="page-title">Your results</h1>
+              <section class="result-hero">
+                <p class="result-hero__score" id="quiz-score"></p>
+                <p id="quiz-summary"></p>
+              </section>
+              <ol class="result-review" id="quiz-review"></ol>
+              <div class="row-gap">
+                <button type="button" class="btn btn--primary btn--md" id="quiz-retry">Practice again</button>
+                <button type="button" class="btn btn--outline btn--md" data-panel="terms">Review terms</button>
+              </div>
+            </div>
+          </section>
+
+          <section id="panel-progress" class="page" hidden>
+            <div class="page-head">
+              <p class="kicker">My progress</p>
+              <h1 class="page-title">Your learning momentum.</h1>
+              <p class="page-sub">A calm overview of the study habits you are building.</p>
+            </div>
+            <div class="lower-grid">
+              <article class="panel">
+                <h3 class="panel__title">Mastery journey</h3>
+                <p class="mastery-figure" id="mastery-figure">0 <span>of 61</span></p>
+                <div class="progress"><div class="progress__bar thick"><div class="progress__fill" id="mastery-bar"></div></div></div>
+                <p class="page-sub" id="mastery-copy">61 more terms to complete your library.</p>
+                <div class="stack" id="family-rows"></div>
+              </article>
+              <article class="panel">
+                <h3 class="panel__title">This week</h3>
+                <div class="barchart" id="week-bars"></div>
+                <p class="page-sub" id="streak-copy">Start a study streak today.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="profile-overlay" class="modal__overlay" hidden>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="profile-title" id="profile-dialog">
+      <div class="modal__head">
+        <p class="kicker">Student profile</p>
+        <div class="modal__head-row">
+          <h2 id="profile-title" class="modal__title">Your learning profile</h2>
+          <button type="button" class="modal__close" id="close-profile" aria-label="Close profile">×</button>
+        </div>
+      </div>
+      <div class="modal__body">
+        <div class="profile-row">
+          <div class="avatar avatar--lg" id="profile-avatar">S</div>
+          <label class="btn btn--outline btn--sm">
+            Upload photo
+            <input id="photo-input" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">Name</span>
+          <input id="profile-name" class="field__input" type="text" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span class="field__label">MYP year</span>
+          <select id="myp-year" class="field__input">
+            <option>MYP 1</option>
+            <option>MYP 2</option>
+            <option>MYP 3</option>
+            <option>MYP 4</option>
+            <option>MYP 5</option>
+            <option>DP 1</option>
+            <option>DP 2</option>
+          </select>
+        </label>
+        <p class="field__hint">Profile details stay in this browser. Email and password are not sent to a server.</p>
+        <button type="button" class="btn btn--primary btn--lg btn--full" id="save-profile">Save profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
