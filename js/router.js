@@ -1,7 +1,7 @@
 "use strict";
 
 const PUBLIC_ROUTES = ["welcome", "login", "register"];
-const APP_ROUTES = ["dashboard", "terms", "compare", "quiz", "progress"];
+const APP_ROUTES = ["dashboard", "terms", "compare", "quiz", "flashcards", "match", "progress"];
 
 const PAGE_TITLES = {
   welcome: "Welcome",
@@ -11,6 +11,8 @@ const PAGE_TITLES = {
   terms: "Command Terms",
   compare: "Compare Terms",
   quiz: "Practice Quiz",
+  flashcards: "Flashcards",
+  match: "Match the Term",
   progress: "My Progress",
   notfound: "Page not found",
 };
@@ -31,12 +33,13 @@ function showScreen(screen) {
   document.getElementById("floating-theme").hidden = screen === "app";
 }
 
-function showPanel(panel) {
+function showPanel(route) {
+  const panel = PRACTICE_MODES.includes(route) ? "practice" : route;
   document.querySelectorAll("[data-panel]").forEach((node) => {
     node.hidden = node.dataset.panel !== panel;
   });
   document.querySelectorAll(".sidebar__link").forEach((link) => {
-    const isActive = link.getAttribute("href") === `#/${panel}`;
+    const isActive = link.getAttribute("href") === `#/${panel === "practice" ? "quiz" : panel}`;
     link.classList.toggle("is-active", isActive);
     if (isActive) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -45,7 +48,7 @@ function showPanel(panel) {
   if (panel === "dashboard") renderDashboard();
   if (panel === "terms") renderTerms();
   if (panel === "compare") renderCompare();
-  if (panel === "quiz") startQuiz();
+  if (panel === "practice") showMode(route);
   if (panel === "progress") renderProgress();
 }
 

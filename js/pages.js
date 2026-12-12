@@ -18,7 +18,7 @@ function refreshAppChrome() {
   setAvatar(document.getElementById("profile-avatar"), name, photo);
 }
 
-function renderDashboard() {
+function renderStats(containerId) {
   const progress = loadProgress();
   const mastered = progress.mastered.length;
   const masteryPct = Math.round((mastered / COMMAND_TERMS.length) * 100);
@@ -32,7 +32,7 @@ function renderDashboard() {
     [String(progress.streak), "Current streak", progress.streak === 1 ? "day in a row" : "days in a row", `${Math.min(100, progress.streak * 12)}%`],
     [timeLabel, "Practice time", "saved in this browser", `${Math.min(100, progress.practiceMinutes)}%`],
   ];
-  document.getElementById("stat-grid").innerHTML = stats.map(([number, label, detail, width]) => `
+  document.getElementById(containerId).innerHTML = stats.map(([number, label, detail, width]) => `
     <article class="stat-card">
       <p class="stat-card__label">${label}</p>
       <p class="stat-card__value">${escapeHtml(number)}</p>
@@ -40,9 +40,14 @@ function renderDashboard() {
       <div class="progress__bar"><div class="progress__fill" data-width="${width}"></div></div>
     </article>
   `).join("");
-  document.querySelectorAll("#stat-grid .progress__fill").forEach((bar) => {
+  document.querySelectorAll(`#${containerId} .progress__fill`).forEach((bar) => {
     bar.style.width = bar.dataset.width;
   });
+}
+
+function renderDashboard() {
+  renderStats("stat-grid");
+  const progress = loadProgress();
   // Suggest the terms students found hardest first.
   const next = COMMAND_TERMS.find((term) => term.hard && !progress.mastered.includes(term.term))
     || COMMAND_TERMS.find((term) => !progress.mastered.includes(term.term))
@@ -54,6 +59,7 @@ function renderDashboard() {
 }
 
 function renderProgress() {
+  renderStats("progress-stats");
   const progress = loadProgress();
   const remaining = COMMAND_TERMS.length - progress.mastered.length;
   const pct = Math.round((progress.mastered.length / COMMAND_TERMS.length) * 100);
@@ -73,10 +79,15 @@ function renderProgress() {
   const max = Math.max(8, ...progress.week);
   document.getElementById("week-bars").innerHTML = progress.week.map((value, index) => {
     const height = Math.max(3, Math.round((value / max) * 72));
-    return `<div class="barchart__col"><div class="barchart__bar" style="height:${height}px"></div><span class="barchart__label">${labels[index]}</span></div>`;
+    return `<div class="barchart__col"><span class="barchart__value">${value || ""}</span><div class="barchart__bar" style="height:${height}px"></div><span class="barchart__label">${labels[index]}</span></div>`;
   }).join("");
-  document.getElementById("week-bars").setAttribute("aria-label", `Quizzes finished each day, Monday to Sunday: ${progress.week.join(", ")}`);
+  document.getElementById("week-bars").setAttribute("aria-label", `Practice activities each day, Monday to Sunday: ${progress.week.join(", ")}`);
   document.getElementById("streak-copy").textContent = progress.streak
     ? `You are on a ${progress.streak}-day study streak.`
     : "Start a study streak today.";
+  document.getElementById("hard-progress").innerHTML = COMMAND_TERMS.filter((term) => term.hard).map((term) => {
+    const done = progress.mastered.includes(term.term);
+    const mark = done ? `✓<span class="sr-only"> mastered</span> ` : "";
+    return `<button type="button" class="term-pill${done ? " is-done" : ""}" data-term="${escapeHtml(term.term)}">${mark}${escapeHtml(term.term)}</button>`;
+  }).join("");
 }

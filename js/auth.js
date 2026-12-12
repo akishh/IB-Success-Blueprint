@@ -41,6 +41,7 @@ function persistSignedIn(name, email) {
 
 function logout() {
   localStorage.removeItem(KEYS.signedIn);
+  resetPractice();
   navigate("welcome");
 }
 

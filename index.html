@@ -205,7 +205,7 @@
           </a>
           <a class="sidebar__link" href="#/quiz">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M9.5 9.6c.4-1.2 2.7-1.6 3.5-.2.7 1.2-.2 2  -1 2.4-.4.2-.7.6-.7 1.1"/><circle cx="12" cy="16.4" r=".7" fill="currentColor" stroke="none"/></svg>
-            Practice Quiz
+            Practice
           </a>
           <a class="sidebar__link" href="#/progress">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19V9.5M12 19V5M19 19v-6.5"/></svg>
@@ -307,34 +307,105 @@
             <div class="compare-grid" id="pair-columns"></div>
           </section>
 
-          <section class="page" data-panel="quiz" hidden>
-            <div id="quiz-play">
-              <p class="kicker" id="quiz-step">Practice quiz</p>
+          <section class="page" data-panel="practice" hidden>
+            <div class="page-head">
+              <p class="kicker">Practice</p>
               <h1 class="page-title">Check your understanding.</h1>
-              <p class="page-sub">Choose the command term that best matches the definition.</p>
-              <article class="panel quiz-card">
-                <div class="quiz-meta">
-                  <span class="badge" id="quiz-chip">Question 1 of 16</span>
-                  <span class="quiz-pct" id="quiz-pct">0%</span>
-                </div>
-                <div class="progress__bar" aria-hidden="true"><div class="progress__fill" id="quiz-bar"></div></div>
-                <h2 class="quiz-question" id="quiz-question"></h2>
-                <div class="quiz-options" id="quiz-options"></div>
-                <div id="quiz-feedback" class="quiz-feedback" hidden role="status" aria-live="polite"></div>
-                <button type="button" class="btn btn--primary btn--lg btn--full quiz-next" id="quiz-action">Check answer →</button>
-              </article>
+              <p class="page-sub">Three ways to learn the terms. Pick the one that suits you today.</p>
             </div>
-            <div id="quiz-complete" hidden>
-              <p class="kicker">Quiz complete</p>
-              <h1 class="page-title">Your results</h1>
-              <section class="result-hero">
-                <p class="result-hero__score" id="quiz-score"></p>
-                <p id="quiz-summary"></p>
-              </section>
-              <ol class="result-review" id="quiz-review"></ol>
-              <div class="row-gap">
-                <button type="button" class="btn btn--primary btn--md" id="quiz-retry">Practice again</button>
-                <a class="btn btn--outline btn--md" href="#/terms">Review terms</a>
+            <div class="practice-bar">
+              <nav class="tabs" aria-label="Practice mode">
+                <a class="tab" href="#/quiz">Quiz</a>
+                <a class="tab" href="#/flashcards">Flashcards</a>
+                <a class="tab" href="#/match">Match the Term</a>
+              </nav>
+              <label class="practice-set">
+                <span>Terms</span>
+                <select id="practice-set" class="field__input">
+                  <option value="all">All 61 terms</option>
+                  <option value="hard">Hardest in our survey</option>
+                  <option value="new">Not mastered yet</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="mode-quiz">
+              <div id="quiz-loading" class="loading" role="status">
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Preparing your questions…</p>
+              </div>
+              <div id="quiz-none" class="empty-state" hidden>
+                <h2>You have mastered every term</h2>
+                <p>Choose “All 61 terms” to keep practising.</p>
+              </div>
+              <div id="quiz-play">
+                <article class="panel quiz-card">
+                  <div class="quiz-meta">
+                    <span class="badge" id="quiz-chip"></span>
+                    <span class="quiz-pct" id="quiz-pct">0%</span>
+                  </div>
+                  <div class="progress__bar" aria-hidden="true"><div class="progress__fill" id="quiz-bar"></div></div>
+                  <p class="page-sub quiz-hint">Which command term matches this definition?</p>
+                  <h2 class="quiz-question" id="quiz-question"></h2>
+                  <div class="quiz-options" id="quiz-options"></div>
+                  <div id="quiz-feedback" class="quiz-feedback" hidden role="status" aria-live="polite"></div>
+                  <button type="button" class="btn btn--primary btn--lg btn--full quiz-next" id="quiz-action">Check answer →</button>
+                </article>
+              </div>
+              <div id="quiz-complete" class="quiz-results" hidden>
+                <section class="result-hero">
+                  <p class="result-hero__score" id="quiz-score"></p>
+                  <p id="quiz-summary"></p>
+                </section>
+                <ol class="result-review" id="quiz-review"></ol>
+                <div class="row-gap">
+                  <button type="button" class="btn btn--primary btn--md" id="quiz-retry">Practice again</button>
+                  <a class="btn btn--outline btn--md" href="#/terms">Review terms</a>
+                </div>
+              </div>
+            </div>
+
+            <div id="mode-flashcards" hidden>
+              <div id="card-none" class="empty-state" hidden>
+                <h2>You have mastered every term</h2>
+                <p>Choose “All 61 terms” to keep practising.</p>
+              </div>
+              <div id="card-area" class="card-area">
+                <div class="quiz-meta">
+                  <span class="badge" id="card-count"></span>
+                  <label class="switch-line"><input type="checkbox" id="card-direction" /> Definition first</label>
+                </div>
+                <div class="flashcard" id="flashcard">
+                  <div class="flashcard__face flashcard__face--front" id="card-front"></div>
+                  <div class="flashcard__face flashcard__face--back" id="card-back"></div>
+                </div>
+                <button type="button" class="btn btn--primary btn--lg btn--full" id="card-flip">Flip card</button>
+                <div class="card-controls">
+                  <button type="button" class="btn btn--outline btn--md" id="card-prev">← Previous</button>
+                  <button type="button" class="btn btn--outline btn--md" id="card-master" aria-pressed="false">Mark as mastered</button>
+                  <button type="button" class="btn btn--outline btn--md" id="card-next">Next →</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="mode-match" hidden>
+              <div id="match-none" class="empty-state" hidden>
+                <h2>You have mastered every term</h2>
+                <p>Choose “All 61 terms” to keep practising.</p>
+              </div>
+              <div id="match-area" class="panel">
+                <p class="page-sub">Drag a term onto its definition, or tap the term and then the definition.</p>
+                <div class="match-board" id="match-board">
+                  <div class="match-terms" id="match-terms" role="group" aria-label="Terms"></div>
+                  <div class="match-definitions" id="match-definitions" role="group" aria-label="Definitions"></div>
+                </div>
+                <div class="match-footer">
+                  <div>
+                    <p class="quiz-pct" id="match-score"></p>
+                    <p id="match-status" role="status" aria-live="polite"></p>
+                  </div>
+                  <button type="button" class="btn btn--primary btn--md" id="match-new">New round</button>
+                </div>
               </div>
             </div>
           </section>
@@ -345,6 +416,7 @@
               <h1 class="page-title">Your learning momentum.</h1>
               <p class="page-sub">A calm overview of the study habits you are building.</p>
             </div>
+            <div class="stat-grid" id="progress-stats"></div>
             <div class="lower-grid">
               <article class="panel">
                 <h3 class="panel__title">Mastery journey</h3>
@@ -359,6 +431,11 @@
                 <p class="page-sub" id="streak-copy">Start a study streak today.</p>
               </article>
             </div>
+            <article class="panel">
+              <h3 class="panel__title">The hardest terms from our survey</h3>
+              <p class="page-sub">Select a term to see how to answer it. A tick means you have mastered it.</p>
+              <div class="chips" id="hard-progress"></div>
+            </article>
           </section>
         </main>
         <footer class="site-footer">
@@ -457,7 +534,10 @@
   <script src="js/pages.js"></script>
   <script src="js/terms.js"></script>
   <script src="js/compare.js"></script>
+  <script src="js/practice.js"></script>
   <script src="js/quiz.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/match.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/router.js"></script>
   <script src="js/main.js"></script>

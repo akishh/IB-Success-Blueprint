@@ -109,6 +109,17 @@ function bindEvents() {
 
   document.getElementById("quiz-action").addEventListener("click", checkOrAdvanceQuiz);
   document.getElementById("quiz-retry").addEventListener("click", startQuiz);
+  document.getElementById("practice-set").addEventListener("change", (event) => changePracticeSet(event.target.value));
+
+  document.getElementById("card-flip").addEventListener("click", flipCard);
+  document.getElementById("flashcard").addEventListener("click", flipCard);
+  document.getElementById("card-prev").addEventListener("click", () => moveCard(-1));
+  document.getElementById("card-next").addEventListener("click", () => moveCard(1));
+  document.getElementById("card-master").addEventListener("click", toggleMastered);
+  document.getElementById("card-direction").addEventListener("change", (event) => setCardDirection(event.target.checked));
+
+  document.getElementById("match-new").addEventListener("click", startRound);
+  bindMatchEvents();
 }
 
 applyTheme(getPreferredTheme());

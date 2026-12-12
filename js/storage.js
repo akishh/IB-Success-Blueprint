@@ -52,6 +52,12 @@ function loadProgress() {
       data.week = [0, 0, 0, 0, 0, 0, 0];
       data.weekStart = weekStartKey(new Date());
     }
+    // A streak is over once a whole day has been missed.
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (data.lastActive !== dateKey(new Date()) && data.lastActive !== dateKey(yesterday)) {
+      data.streak = 0;
+    }
     return data;
   } catch {
     return emptyProgress();
@@ -68,6 +74,18 @@ function markMastered(termName) {
     progress.mastered.push(termName);
     saveProgress(progress);
   }
+}
+
+function unmarkMastered(termName) {
+  const progress = loadProgress();
+  progress.mastered = progress.mastered.filter((name) => name !== termName);
+  saveProgress(progress);
+}
+
+function minutesSince(startedAt) {
+  const minutes = Math.round((Date.now() - startedAt) / 60000);
+  // Capped so a tab left open overnight does not count as study time.
+  return Math.min(30, Math.max(1, minutes));
 }
 
 function recordActivity(extraMinutes) {
