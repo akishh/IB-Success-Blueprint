@@ -1,0 +1,85 @@
+"use strict";
+
+const PUBLIC_ROUTES = ["welcome", "login", "register"];
+const APP_ROUTES = ["dashboard", "terms", "quiz", "progress"];
+
+const PAGE_TITLES = {
+  welcome: "Welcome",
+  login: "Log in",
+  register: "Create an account",
+  dashboard: "Dashboard",
+  terms: "Command Terms",
+  quiz: "Practice Quiz",
+  progress: "My Progress",
+  notfound: "Page not found",
+};
+
+function navigate(route) {
+  if (location.hash === `#/${route}`) {
+    renderRoute();
+  } else {
+    location.hash = `#/${route}`;
+  }
+}
+
+function showScreen(screen) {
+  document.querySelectorAll("[data-view]").forEach((view) => {
+    view.hidden = view.dataset.view !== screen;
+  });
+  // The app has its own theme button in the top bar.
+  document.getElementById("floating-theme").hidden = screen === "app";
+}
+
+function showPanel(panel) {
+  document.querySelectorAll("[data-panel]").forEach((node) => {
+    node.hidden = node.dataset.panel !== panel;
+  });
+  document.querySelectorAll(".sidebar__link").forEach((link) => {
+    const isActive = link.getAttribute("href") === `#/${panel}`;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  refreshAppChrome();
+  if (panel === "dashboard") renderDashboard();
+  if (panel === "terms") renderTerms();
+  if (panel === "quiz") startQuiz();
+  if (panel === "progress") renderProgress();
+}
+
+function setNavOpen(isOpen) {
+  document.body.classList.toggle("nav-open", isOpen);
+  document.getElementById("open-nav").setAttribute("aria-expanded", String(isOpen));
+}
+
+function focusMain() {
+  const main = document.querySelector("[data-view]:not([hidden]) .page-main");
+  if (main) main.focus({ preventScroll: true });
+}
+
+function renderRoute() {
+  const signedIn = isSignedIn();
+  let route = location.hash.replace(/^#\/?/, "");
+  if (!route) route = signedIn ? "dashboard" : "welcome";
+
+  if (APP_ROUTES.includes(route) && !signedIn) {
+    location.replace("#/welcome");
+    return;
+  }
+  if (PUBLIC_ROUTES.includes(route) && signedIn) {
+    location.replace("#/dashboard");
+    return;
+  }
+
+  closeDialogs();
+  setNavOpen(false);
+  if (APP_ROUTES.includes(route)) {
+    showScreen("app");
+    showPanel(route);
+  } else {
+    if (!PUBLIC_ROUTES.includes(route)) route = "notfound";
+    showScreen(route);
+  }
+  document.title = `${PAGE_TITLES[route]} · The IB Success Blueprint`;
+  window.scrollTo(0, 0);
+}
