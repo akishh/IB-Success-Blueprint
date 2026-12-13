@@ -56,7 +56,7 @@ function showScreen(screen) {
   document.querySelectorAll("[data-view]").forEach((view) => {
     view.hidden = view.dataset.view !== screen;
   });
-  document.getElementById("public-header").hidden = screen === "app";
+  document.getElementById("floating-theme").hidden = screen === "app";
 }
 
 function showPanel(route) {

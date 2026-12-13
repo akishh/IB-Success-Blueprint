@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#f7f5ef"/>
-<rect x="80" y="80" width="80" height="80" fill="#15151d"/>
-<g transform="translate(80 80) scale(2.5)"><path fill="none" stroke="#f7f5ef" stroke-width="2" stroke-linejoin="round" d="M16 10c-2.6-2-5.6-2.5-9-2v15c3.4-.5 6.4 0 9 2 2.6-2 5.6-2.5 9-2V8c-3.4-.5-6.4 0-9 2Zm0 0v15"/></g>
-<text x="184" y="133" font-family="Georgia, serif" font-size="34" fill="#15151d">The IB Success Blueprint</text>
-<rect x="80" y="208" width="1040" height="8" fill="#15151d"/>
-<text font-family="'Arial Narrow', Arial, sans-serif" font-weight="700" font-size="104" fill="#15151d"><tspan x="80" y="340">IB MYP command terms</tspan></text>
-<text x="80" y="420" font-family="Georgia, serif" font-size="40" fill="#2b2b33">Definitions, answering steps and practice</text>
-<text x="80" y="478" font-family="Georgia, serif" font-size="40" fill="#2b2b33">for Grades 7 and 8.</text>
-<rect x="80" y="528" width="1040" height="2" fill="#8d877d"/>
-<text x="80" y="578" font-family="Georgia, serif" font-size="28" fill="#5e574d">A student project. Not an official IB product.</text>
+<rect width="1200" height="630" fill="#f6f7fb"/>
+<rect x="80" y="80" width="80" height="80" rx="22" fill="#2438e8"/>
+<g transform="translate(80 80) scale(2.5)"><path fill="none" stroke="#f6f7fb" stroke-width="2" stroke-linejoin="round" d="M16 10c-2.6-2-5.6-2.5-9-2v15c3.4-.5 6.4 0 9 2 2.6-2 5.6-2.5 9-2V8c-3.4-.5-6.4 0-9 2Zm0 0v15"/></g>
+<text x="184" y="133" font-family="Georgia, serif" font-size="34" fill="#2438e8">The IB Success Blueprint</text>
+<rect x="80" y="208" width="120" height="8" rx="4" fill="#2438e8"/>
+<text font-family="Georgia, serif" font-weight="700" font-size="86" fill="#131a33"><tspan x="80" y="340">IB MYP command terms</tspan></text>
+<text x="80" y="420" font-family="Georgia, serif" font-size="40" fill="#3f4660">Definitions, answering steps and practice</text>
+<text x="80" y="478" font-family="Georgia, serif" font-size="40" fill="#3f4660">for Grades 7 and 8.</text>
+<rect x="80" y="528" width="1040" height="2" fill="#c9cede"/>
+<text x="80" y="578" font-family="Georgia, serif" font-size="28" fill="#5d647b">A student project. Not an official IB product.</text>
 </svg>

@@ -3,8 +3,8 @@
   "short_name": "IB Blueprint",
   "start_url": "./",
   "display": "browser",
-  "background_color": "#f7f5ef",
-  "theme_color": "#15151d",
+  "background_color": "#f6f7fb",
+  "theme_color": "#2438e8",
   "icons": [
     {
       "src": "icon-192.png",
