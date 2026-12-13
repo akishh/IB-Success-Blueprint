@@ -17,6 +17,33 @@ const PAGE_TITLES = {
   notfound: "Page not found",
 };
 
+const SITE_URL = "https://akishh.github.io/IB-Success-Blueprint/";
+
+const PAGE_DESCRIPTIONS = {
+  welcome: "Study the 61 IB MYP command terms: definitions, answering steps, example answers, comparisons and practice. A student project, not an official IB product.",
+  login: "Log in to The IB Success Blueprint to open your saved command term progress.",
+  register: "Create an account to save your command term progress online.",
+  dashboard: "Your mastered terms, quiz accuracy, streak and the next command term to study.",
+  terms: "Search and filter 61 IB MYP command terms, with answering steps and example answers.",
+  compare: "Compare command terms that are easy to mix up, such as Describe and Explain, on the same task.",
+  quiz: "A ten question quiz: match each definition to its IB MYP command term.",
+  flashcards: "Flip flashcards for IB MYP command terms and mark the ones you have mastered.",
+  match: "Match IB MYP command terms to their definitions.",
+  progress: "See mastered command terms, quiz accuracy, study streak and practice time.",
+  notfound: "This page does not exist on The IB Success Blueprint.",
+};
+
+function setMeta(route) {
+  const title = `${PAGE_TITLES[route]} · The IB Success Blueprint`;
+  const description = PAGE_DESCRIPTIONS[route];
+  const hash = route === "notfound" ? "404" : route;
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[property="og:title"]').content = title;
+  document.querySelector('meta[property="og:description"]').content = description;
+  document.querySelector('meta[property="og:url"]').content = route === "welcome" ? SITE_URL : `${SITE_URL}#/${hash}`;
+}
+
 function navigate(route) {
   if (location.hash === `#/${route}`) {
     renderRoute();
@@ -29,7 +56,7 @@ function showScreen(screen) {
   document.querySelectorAll("[data-view]").forEach((view) => {
     view.hidden = view.dataset.view !== screen;
   });
-  document.getElementById("floating-theme").hidden = screen === "app";
+  document.getElementById("public-header").hidden = screen === "app";
 }
 
 function showPanel(route) {
@@ -78,6 +105,7 @@ function renderRoute() {
 
   closeDialogs();
   setNavOpen(false);
+  document.querySelectorAll("[data-cta]").forEach((bar) => bar.classList.remove("is-visible"));
   if (APP_ROUTES.includes(route)) {
     showScreen("app");
     showPanel(route);
@@ -86,6 +114,6 @@ function renderRoute() {
     showScreen(route);
     resetAuthForms();
   }
-  document.title = `${PAGE_TITLES[route]} · The IB Success Blueprint`;
+  setMeta(route);
   window.scrollTo(0, 0);
 }

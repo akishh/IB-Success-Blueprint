@@ -49,7 +49,7 @@ function renderQuiz() {
   const answered = quiz.index + (quiz.revealed ? 1 : 0);
   document.getElementById("quiz-chip").textContent = `Question ${quiz.index + 1} of ${total}`;
   document.getElementById("quiz-pct").textContent = `${Math.round((answered / total) * 100)}%`;
-  document.getElementById("quiz-bar").style.width = `${(answered / total) * 100}%`;
+  document.getElementById("quiz-bar").style.transform = `scaleX(${answered / total})`;
   document.getElementById("quiz-question").textContent = hiddenNameDefinition(item.term);
   document.getElementById("quiz-options").innerHTML = item.options.map((option) => {
     const classes = ["btn", "btn--outline", "option-btn"];
@@ -64,19 +64,19 @@ function renderQuiz() {
   const action = document.getElementById("quiz-action");
   if (!quiz.revealed) {
     feedback.hidden = true;
-    action.textContent = "Check answer →";
+    action.textContent = "Check answer";
     action.disabled = !quiz.selected;
     return;
   }
   const correct = quiz.selected === item.term.term;
   const title = correct
     ? `<span class="check" aria-hidden="true">✓</span> Correct`
-    : `Not quite — it was ${escapeHtml(item.term.term)}.`;
+    : `Not quite. It was ${escapeHtml(item.term.term)}.`;
   feedback.hidden = false;
   feedback.className = `quiz-feedback quiz-reveal ${correct ? "is-right" : "is-wrong"}`;
   feedback.innerHTML = `<p class="feedback-title">${title}</p><p class="feedback-body">How to answer: ${escapeHtml(item.term.steps.join(" "))}</p>`;
   action.disabled = false;
-  action.textContent = quiz.index === total - 1 ? "See results →" : "Next question →";
+  action.textContent = quiz.index === total - 1 ? "See results" : "Next question";
 }
 
 function checkOrAdvanceQuiz() {
@@ -110,7 +110,7 @@ function reviewHtml(entry) {
   if (entry.correct) {
     return `<li class="result-item result-item--correct"><span class="result-item__icon" aria-hidden="true">✓</span><div><p><span class="sr-only">Correct: </span>${name}</p><p class="result-item__ans">${definition}</p></div></li>`;
   }
-  return `<li class="result-item result-item--wrong"><span class="result-item__icon" aria-hidden="true">!</span><div><p>${definition}</p><p class="result-item__ans">You answered <b>${escapeHtml(entry.selected)}</b>. Correct: <b>${name}</b>.</p><button type="button" class="term-card__more" data-term="${name}">How to answer ${name} →</button></div></li>`;
+  return `<li class="result-item result-item--wrong"><span class="result-item__icon" aria-hidden="true">!</span><div><p>${definition}</p><p class="result-item__ans">You answered <b>${escapeHtml(entry.selected)}</b>. Correct: <b>${name}</b>.</p><button type="button" class="term-card__more" data-term="${name}">How to answer ${name}</button></div></li>`;
 }
 
 function finishQuiz() {
@@ -121,13 +121,13 @@ function finishQuiz() {
   recordActivity(minutesSince(quiz.startedAt));
 
   const percent = Math.round((quiz.score / quiz.items.length) * 100);
-  let verdict = "Keep practising — it will click.";
-  if (percent >= 90) verdict = "Outstanding — you own these terms.";
-  else if (percent >= 75) verdict = "Strong work — solid recall.";
-  else if (percent >= 50) verdict = "Good effort — review and retry.";
+  let verdict = "Review the terms below and try again.";
+  if (percent >= 90) verdict = "Nearly every term was correct.";
+  else if (percent >= 75) verdict = "Most terms were correct.";
+  else if (percent >= 50) verdict = "Half or more were correct. Review and retry.";
 
   showQuizPart("quiz-complete");
   document.getElementById("quiz-score").innerHTML = `${quiz.score} <span>/ ${quiz.items.length}</span>`;
-  document.getElementById("quiz-summary").textContent = `${percent}% accuracy — ${verdict}`;
+  document.getElementById("quiz-summary").textContent = `${percent}% accuracy. ${verdict}`;
   document.getElementById("quiz-review").innerHTML = quiz.answers.map(reviewHtml).join("");
 }

@@ -89,6 +89,30 @@ function handlePhoto(event) {
   image.src = url;
 }
 
+const NOTICE_KEY = "ib-blueprint-notice-seen";
+
+function bindStorageNotice() {
+  const notice = document.getElementById("storage-notice");
+  notice.hidden = Boolean(localStorage.getItem(NOTICE_KEY));
+  document.getElementById("storage-notice-close").addEventListener("click", () => {
+    localStorage.setItem(NOTICE_KEY, "yes");
+    notice.hidden = true;
+    focusMain();
+  });
+}
+
+function bindStickyActions() {
+  if (!window.IntersectionObserver) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const bar = document.querySelector(`[data-cta="${entry.target.dataset.ctaAnchor}"]`);
+      const passed = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+      bar.classList.toggle("is-visible", passed);
+    });
+  });
+  document.querySelectorAll("[data-cta-anchor]").forEach((anchor) => observer.observe(anchor));
+}
+
 function bindEvents() {
   document.addEventListener("click", handlePageClick);
   window.addEventListener("hashchange", () => {
@@ -149,5 +173,7 @@ removeOldPrototypeData();
 applyTheme(getPreferredTheme());
 showContact();
 bindEvents();
+bindStorageNotice();
+bindStickyActions();
 initCloud();
 renderRoute();

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akishh.github.io/IB-Success-Blueprint/sitemap.xml

@@ -36,7 +36,7 @@ function renderTermFilters() {
 
   const subjects = [["all", "All subjects"], ...Object.entries(SUBJECTS)];
   const subjectChips = subjects.map(([key, label]) => chipHtml(label, "data-subject", key, key === termsView.subject));
-  subjectChips.push(chipHtml("★ Hardest in our survey", "data-hard", "toggle", termsView.hardOnly));
+  subjectChips.push(chipHtml("Hardest in our survey", "data-hard", "toggle", termsView.hardOnly));
   document.getElementById("subject-filters").innerHTML = subjectChips.join("");
 }
 
@@ -51,9 +51,9 @@ function renderTerms() {
         <h2 class="term-card__name">${escapeHtml(term.term)}</h2>
         <span class="badge">${escapeHtml(term.family)}</span>
       </div>
-      ${term.hard ? `<span class="badge badge--hard">★ Students find this hard</span>` : ""}
+      ${term.hard ? `<span class="badge badge--hard">Hard in our survey</span>` : ""}
       <p class="term-card__def">${escapeHtml(term.definition)}</p>
-      <button type="button" class="term-card__more" data-term="${escapeHtml(term.term)}" aria-haspopup="dialog">How to answer →<span class="sr-only"> ${escapeHtml(term.term)}</span></button>
+      <button type="button" class="term-card__more" data-term="${escapeHtml(term.term)}" aria-haspopup="dialog">How to answer<span class="sr-only"> ${escapeHtml(term.term)}</span></button>
     </article>
   `).join("");
 }
@@ -80,7 +80,7 @@ function openTerm(name) {
       <span class="badge">${escapeHtml(term.family)}</span>
       ${term.subjects.map((key) => `<span class="badge">${escapeHtml(SUBJECTS[key])}</span>`).join("")}
     </div>
-    <h3>Official definition</h3>
+    <h3>Definition</h3>
     <p>${escapeHtml(term.definition)}</p>
     <h3>How to answer</h3>
     <ol>${term.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol>

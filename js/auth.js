@@ -91,7 +91,9 @@ function handleRegister(event) {
   setFieldError("register-email", EMAIL_RE.test(email) ? "" : "That doesn’t look like a valid email address.");
   setFieldError("register-password", pwProblem);
   setFieldError("register-confirm", password === confirm ? "" : "Passwords do not match.");
-  if (!name || !EMAIL_RE.test(email) || pwProblem || password !== confirm) return;
+  const agreed = document.getElementById("register-consent").checked;
+  setFieldError("register-consent", agreed ? "" : "Tick the box to agree before creating an account.");
+  if (!name || !EMAIL_RE.test(email) || pwProblem || password !== confirm || !agreed) return;
 
   setBusy("register-submit", "Creating account…");
   cloud.newName = name;

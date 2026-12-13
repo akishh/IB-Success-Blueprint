@@ -23,10 +23,10 @@ function renderCard() {
   const back = document.getElementById("card-back");
 
   if (deck.definitionFirst) {
-    front.innerHTML = `<p class="kicker">Which term?</p><p class="flashcard__definition">${escapeHtml(hiddenNameDefinition(term))}</p>`;
+    front.innerHTML = `<p class="flashcard__definition">${escapeHtml(hiddenNameDefinition(term))}</p><p class="flashcard__hint">Which term is this?</p>`;
     back.innerHTML = `${name}<h3>How to answer</h3>${steps}`;
   } else {
-    front.innerHTML = `<p class="kicker">Command term</p>${name}`;
+    front.innerHTML = name;
     back.innerHTML = `<p class="flashcard__definition">${escapeHtml(term.definition)}</p><h3>How to answer</h3>${steps}`;
   }
 

@@ -39,7 +39,7 @@ function renderRound() {
   }).join("");
 
   document.getElementById("match-score").textContent =
-    `${round.matched.length} of ${round.terms.length} matched · ${round.mistakes} ${round.mistakes === 1 ? "mistake" : "mistakes"}`;
+    `${round.matched.length} of ${round.terms.length} matched, ${round.mistakes} ${round.mistakes === 1 ? "mistake" : "mistakes"}`;
 }
 
 function selectMatchTerm(name) {
